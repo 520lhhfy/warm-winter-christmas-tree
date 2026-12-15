@@ -424,7 +424,7 @@ export default function App() {
             >
               <div>
                 <div style={{ fontSize: 10, letterSpacing: 2.0, color: 'rgba(255,216,117,0.82)', textTransform: 'uppercase' }}>
-                  三角洲暖冬节 · WARM WINTER
+                  Zephyr Winter Hearth
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#ffe39c', marginTop: 2 }}>
                   {photoCount}图{videoCount > 0 ? ` · ${videoCount}视频` : ''}{' '}
