@@ -191,6 +191,8 @@ export default function App() {
   const [hudHidden, setHudHidden] = useState(initParams.clean);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bgFileInputRef = useRef<HTMLInputElement>(null);
+  const bgmRef = useRef<HTMLAudioElement>(null);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
 
   useEffect(() => {
     const onResize = () => setIsMobile(detectIsMobileDevice());
@@ -261,6 +263,20 @@ export default function App() {
     setHasCustomMedia(true);
     saveMediaSlot('backdrop', storable).catch(() => {});
     e.target.value = '';
+  }, []);
+
+  const handleToggleBgm = useCallback(() => {
+    const audio = bgmRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.volume = 0.6;
+      audio.play()
+        .then(() => setBgmPlaying(true))
+        .catch(() => setBgmPlaying(false));
+    } else {
+      audio.pause();
+      setBgmPlaying(false);
+    }
   }, []);
 
   const handleResetDefaultMedia = useCallback(() => {
@@ -396,6 +412,8 @@ export default function App() {
         style={{ display: 'none' }}
       />
 
+      <audio ref={bgmRef} src="warm-winter/audio/chengquan.mp3" loop preload="auto" />
+
       {/* Collapsed Discreet Corner Drawer HUD (>99% clean viewport by default; H key hides even the corner pill) */}
       {!hudHidden && (
         <>
@@ -459,6 +477,13 @@ export default function App() {
                   style={btnStyle(bgVideoEnabled, isMobile)}
                 >
                   背景轮播：{bgVideoEnabled ? '开' : '关'}
+                </button>
+
+                <button
+                  onClick={handleToggleBgm}
+                  style={btnStyle(bgmPlaying, isMobile)}
+                >
+                  背景音乐：{bgmPlaying ? '开' : '关'}
                 </button>
 
                 <button onClick={() => fileInputRef.current?.click()} style={btnStyle(false, isMobile)}>
