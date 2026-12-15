@@ -6,13 +6,22 @@
     <meta name="theme-color" content="#09132b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="暖冬星河树" />
+    <meta name="apple-mobile-web-app-title" content="冬日微风炉火" />
     <link rel="icon" type="image/svg+xml" href="vite.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <title>星河圣诞树 · 小麦教你画圣诞树</title>
+    <title>冬日微风炉火</title>
+    <style>
+      .winter-hero { position: absolute; top: max(28px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 30; text-align: center; pointer-events: none; user-select: none; font-family: "PingFang SC", "Microsoft YaHei", serif; }
+      .winter-hero h1 { margin: 0; font-size: clamp(26px, 5vw, 44px); font-weight: 700; letter-spacing: 6px; color: #ffe9b8; text-shadow: 0 0 18px rgba(255,214,130,.55), 0 2px 10px rgba(0,0,0,.6); }
+      .winter-hero p { margin: 8px 0 0; font-size: clamp(12px, 1.8vw, 16px); letter-spacing: 3px; text-transform: uppercase; color: rgba(235,240,255,.78); }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div class="winter-hero">
+      <h1>冬日微风炉火</h1>
+      <p>Zephyr Winter Hearth</p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
